@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: linear-gradient(135deg, #1a1025 0%, #321d4f 100%);
+    color: #2d1b4e;
+    overflow: hidden;
+  }
+  *:focus-visible {
+    outline: 2px solid #b388d9;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .glass-dark {
+    background: rgba(74, 44, 110, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-chitra-500 text-white font-medium text-sm shadow-md hover:bg-chitra-600 active:bg-chitra-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/95 text-chitra-700 font-medium text-sm border border-chitra-200 hover:bg-beige-50 hover:border-chitra-300 transition-all disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white/85 hover:bg-white/10 hover:text-white text-sm transition-colors;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 text-white font-medium text-sm hover:bg-red-700 transition-all;
+  }
+  .btn-export {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-white font-semibold text-sm shadow-lg transition-all;
+    background: linear-gradient(135deg, #6a3093, #a044ff);
+  }
+  .btn-export:hover { box-shadow: 0 6px 20px rgba(106, 48, 147, 0.5); }
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-9 h-9 rounded-lg text-white/85 hover:bg-white/15 hover:text-white transition-colors;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs;
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-lg bg-white border border-chitra-200 text-sm text-chitra-900 placeholder:text-chitra-400 focus:outline-none focus:border-chitra-400 focus:ring-2 focus:ring-chitra-300/40 transition-all;
+  }
+  .label {
+    @apply block text-xs font-semibold text-chitra-700 uppercase tracking-wide mb-1.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-xl border border-chitra-100;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(123,79,162,0.3); border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* FRAMES */
+.frame-thin { box-shadow: 0 8px 32px rgba(74,44,110,0.12), inset 0 0 0 2px currentColor; color: #b388d9; }
+.frame-thick { box-shadow: 0 8px 32px rgba(74,44,110,0.12), inset 0 0 0 6px currentColor; color: #7b4fa2; }
+.frame-double { box-shadow: 0 8px 32px rgba(74,44,110,0.12), inset 0 0 0 2px currentColor, inset 0 0 0 5px white, inset 0 0 0 7px currentColor; color: #4a2c6e; }
+.frame-shadow { box-shadow: inset 0 0 20px rgba(0,0,0,0.3), 0 8px 32px rgba(74,44,110,0.12); }
+.frame-vignette { box-shadow: inset 0 0 60px rgba(74,44,110,0.4), 0 8px 32px rgba(74,44,110,0.12); }
+.frame-watercolor { box-shadow: 0 0 0 4px rgba(179,136,217,0.3), 0 0 15px rgba(123,79,162,0.2), inset 0 0 10px rgba(179,136,217,0.1); }
+.frame-polaroid { padding: 10px 10px 38px 10px !important; background: white !important; box-shadow: 2px 3px 12px rgba(0,0,0,0.25); border-radius: 4px !important; }
+.frame-polaroid > .relative { border-radius: 0 !important; }
+.frame-glass-deep { box-shadow: 0 8px 32px rgba(74,44,110,0.25), inset 0 2px 4px rgba(255,255,255,0.6), inset 0 -2px 4px rgba(0,0,0,0.1); border: 1.5px solid rgba(255,255,255,0.5); }
+.frame-fade > .relative { mask-image: radial-gradient(ellipse 95% 95% at center, black 70%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 95% 95% at center, black 70%, transparent 100%); }
+
+@media print {
+  @page { size: 14in 11in landscape; margin: 0; }
+  body { background: none; overflow: visible; }
+  .no-print { display: none !important; }
+  .print-page { page-break-after: always; }
+}
